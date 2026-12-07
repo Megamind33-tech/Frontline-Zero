@@ -125,6 +125,52 @@
       "data_file": "cliopatria.geojson.zip",
       "data_file_sha256": null,
       "source_snapshot_commit": "v0.2.2"
+    },
+    {
+      "id": "met_museum_guinea_coast_1600_1800",
+      "title": "Guinea Coast, 1600–1800 A.D.",
+      "publisher": "The Metropolitan Museum of Art, Heilbrunn Timeline of Art History",
+      "url": "https://artistproject.metmuseum.org/toah/ht/09/afg.html",
+      "license_status": "reference_only_rights_not_cleared_for_republication",
+      "project_role": "historical_research_reference",
+      "use_rule": "Use factual chronology as a lead with citation; do not copy page text or images into shipped data.",
+      "relevant_facts": [
+        "Asante formation and expansion during the 18th century",
+        "Rise of the Fon kingdom of Dahomey during the 18th century",
+        "Yoruba Oyo state active from the 17th to early 19th century",
+        "Benin royal court chronology spans 13th century to 1897"
+      ]
+    },
+    {
+      "id": "cambridge_aidoo_asante_1977",
+      "title": "Order and Conflict in the Asante Empire: A Study in Interest Group Relations",
+      "author": "Agnes A. Aidoo",
+      "publisher": "African Studies Review, Cambridge University Press",
+      "published": "1977",
+      "doi": "https://doi.org/10.2307/523860",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2E63632ACFBA70F02AA57B0AB757140D/S0002020600019338a.pdf/order_and_conflict_in_the_asante_empire_a_study_in_interest_group_relations.pdf",
+      "license_status": "reference_only_rights_not_cleared_for_republication",
+      "project_role": "historical_research_reference",
+      "use_rule": "Cite factual findings; do not redistribute article PDF or reproduce its prose.",
+      "relevant_facts": [
+        "Asante emerged around 1700 from a confederation of chiefdoms",
+        "Opoku Ware I reigned 1717–1750",
+        "Asante's expansion and administrative development are described across the 18th century"
+      ]
+    },
+    {
+      "id": "oer_project_world_history_1750_map",
+      "title": "1750 CE Political Map",
+      "publisher": "OER Project / World History Project",
+      "url": "https://www.oerproject.com/OER-Materials/OER-Media/Images/WHP-Maps/1750-layer-2",
+      "license_status": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_redistribution": true,
+      "adaptation": true,
+      "attribution_required": true,
+      "project_role": "global_cross_check_reference",
+      "use_rule": "Use as a broad comparison and educational reference, not as the sole source of boundaries or as a substitute for regional scholarship.",
+      "attribution_text": "OER Project, 1750 CE Political Map, CC BY 4.0."
     }
   ]
 }
