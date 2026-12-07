@@ -22,6 +22,10 @@ on:
       - "scripts/verify.sh"
       - ".github/workflows/openvic-validation.yml"
 
+concurrency:
+  group: openvic-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
