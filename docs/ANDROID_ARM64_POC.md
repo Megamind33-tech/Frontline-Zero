@@ -11,7 +11,7 @@ The pinned OpenVic revision has desktop-only CMake presets and its committed `ga
 3. Run `bash scripts/openvic-android-arm64-poc.sh`.
 4. Confirm the generated shared object is ELF AArch64 and archive its SHA-256 and build log.
 
-The script does not commit a modified OpenVic submodule pointer or vendor upstream code into the parent repository.
+The script does not commit a modified OpenVic submodule pointer or vendor upstream code into the parent repository. It fetches GNU libiconv 1.19 from the GNU archive, verifies SHA-256 before building, and links the static library only for this Android experiment. GNU libiconv's library is LGPL-licensed; any distributable build must include the applicable notices and satisfy the licence's relinking/source obligations.
 
 ## Acceptance gates after cross-compilation
 
@@ -24,6 +24,7 @@ The script does not commit a modified OpenVic submodule pointer or vendor upstre
 ## Known risks
 
 - Godot-cpp may need Android-specific configuration beyond the generic NDK toolchain; the first CI result will identify this.
+- OpenVic-Dataloader uses GBK/Windows-936 conversion through iconv. Android's Bionic iconv API is limited and does not provide the required Windows-936 conversion; the POC now builds GNU libiconv 1.19 for ARM64 and supplies its headers/static library to the extension build.
 - Transitive native dependencies and static runtime linkage may need Android-specific treatment.
 - The simulation's desktop-only dependencies or platform assumptions may surface at configure/link time.
 - A successful shared-library cross-compile does not prove the Godot loader accepts the library or that the map works on a phone.
