@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "coordinate_reference_system": "EPSG:4326",
+  "role": "physical_reference_only",
+  "political_boundaries_allowed": false,
+  "layers": [
+    {
+      "id": "natural_earth_10m_land",
+      "provider": "Natural Earth",
+      "theme": "physical",
+      "layer": "land",
+      "scale": "1:10m",
+      "dataset_version": "5.1.1",
+      "license": "Public Domain",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "terms_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "intended_use": "base physical land geometry",
+      "historical_political_claims": false
+    },
+    {
+      "id": "natural_earth_10m_coastline",
+      "provider": "Natural Earth",
+      "theme": "physical",
+      "layer": "coastline",
+      "scale": "1:10m",
+      "dataset_version": "4.1.0",
+      "license": "Public Domain",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "terms_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "intended_use": "coastline rendering and geometry QA",
+      "historical_political_claims": false
+    }
+  ],
+  "ingestion": {
+    "raw_archives_committed": false,
+    "require_checksum": true,
+    "require_feature_count_record": true,
+    "require_geometry_validation": true,
+    "require_source_version": true
+  }
+}
