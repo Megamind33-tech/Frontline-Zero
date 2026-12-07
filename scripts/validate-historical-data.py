@@ -62,6 +62,12 @@ def main() -> None:
             unknown = set(record["sources"]) - set(source_ids) if collection == "polities" else {record["source_id"]} - set(source_ids)
             if unknown:
                 raise SystemExit(f"ERROR {label}: unknown source ids: {sorted(unknown)}")
+            if collection == "places":
+                if record["redistributable"] is not True:
+                    raise SystemExit(f"ERROR {label}: non-redistributable source records cannot enter campaign data")
+                permissions = record["license"]
+                if permissions["permits_commercial"] is not True or permissions["permits_adaptation"] is not True:
+                    raise SystemExit(f"ERROR {label}: shipped place data must permit commercial use and adaptation")
 
     print(
         "Historical data validation passed: scenario=1750; "
