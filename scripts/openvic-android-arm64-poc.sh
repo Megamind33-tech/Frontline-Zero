@@ -4,6 +4,10 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OPENVIC="$ROOT/third_party/OpenVic"
 NDK="${ANDROID_NDK_HOME:-${ANDROID_NDK_ROOT:-}}"
 BUILD_DIR="${OPENVIC_ANDROID_BUILD_DIR:-$ROOT/out/openvic/android-arm64}"
+ICONV_VERSION=1.19
+ICONV_SHA256=88dd96a8c0464eca144fc791ae60cd31cd8ee78321e67397e25fc095c4a19aa6
+ICONV_SOURCE="$BUILD_DIR/src/libiconv-$ICONV_VERSION"
+ICONV_PREFIX="$BUILD_DIR/libiconv-install"
 
 if [[ -z "$NDK" || ! -f "$NDK/build/cmake/android.toolchain.cmake" ]]; then
   echo "Set ANDROID_NDK_HOME to an installed Android NDK (r27.2 or compatible)." >&2
@@ -12,6 +16,29 @@ fi
 if [[ ! -f "$OPENVIC/CMakeLists.txt" || ! -f "$OPENVIC/game/bin/openvic.gdextension" ]]; then
   echo "OpenVic submodule is missing; run git submodule update --init --recursive." >&2
   exit 3
+fi
+
+mkdir -p "$BUILD_DIR/src"
+ARCHIVE="$BUILD_DIR/src/libiconv-$ICONV_VERSION.tar.gz"
+if [[ ! -s "$ARCHIVE" ]]; then
+  curl -fL "https://ftp.gnu.org/pub/gnu/libiconv/libiconv-$ICONV_VERSION.tar.gz" -o "$ARCHIVE"
+fi
+echo "$ICONV_SHA256  $ARCHIVE" | sha256sum --check
+if [[ ! -f "$ICONV_PREFIX/include/iconv.h" || ! -f "$ICONV_PREFIX/lib/libiconv.a" ]]; then
+  rm -rf "$ICONV_SOURCE"
+  tar -xzf "$ARCHIVE" -C "$BUILD_DIR/src"
+  TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+  (
+    cd "$ICONV_SOURCE"
+    export CC="$TOOLCHAIN/clang --target=aarch64-linux-android24"
+    export AR="$TOOLCHAIN/llvm-ar"
+    export RANLIB="$TOOLCHAIN/llvm-ranlib"
+    export STRIP="$TOOLCHAIN/llvm-strip"
+    export CFLAGS="-fPIC"
+    ./configure --host=aarch64-linux-android --prefix="$ICONV_PREFIX" --enable-static --disable-shared --disable-nls
+    make -j2
+    make install
+  )
 fi
 
 python3 - "$OPENVIC" <<'PY'
@@ -41,7 +68,9 @@ cmake -S "$OPENVIC" -B "$BUILD_DIR" -G Ninja \
   -DGODOTCPP_TARGET=template_debug \
   -DGODOTCPP_PRECISION=single \
   -DGODOTCPP_DEFAULT_API_VERSION=4.7 \
-  -DOPENVIC_USE_PCH=OFF
+  -DOPENVIC_USE_PCH=OFF \
+  -DCMAKE_CXX_FLAGS="-I$ICONV_PREFIX/include" \
+  -DCMAKE_SHARED_LINKER_FLAGS="-L$ICONV_PREFIX/lib -liconv"
 
 cmake --build "$BUILD_DIR" --target openvic --parallel
 LIB="$OPENVIC/game/bin/openvic/libopenvic.android.template_debug.arm64.so"
