@@ -34,6 +34,6 @@ Introduce the first playable strategic layer without replacing or destabilising 
 - Do not call the prototype numbers or abstract map historically accurate.
 - Next slice: extract province state into a testable model, add save/load and a second faction's external pressure, then connect a selected province to a tactical battle instance.
 
-## Open in Godot
+## Validation status\n\nFiles are committed to the feature branch, but this scene has **not yet been executed in Godot**. Treat it as an implementation draft until Godot 4.7.2 parser, scene-startup, interaction and Android landscape checks pass. Do not claim runtime validation from the existing tactical-scene test results.\n\n## Open in Godot
 
 Open the repository's `godot/` project in Godot 4.7.2, then open and run `res://strategic_map.tscn`. The existing default scene remains `res://main.tscn`.
