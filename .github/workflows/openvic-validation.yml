@@ -15,6 +15,9 @@ on:
       - "scripts/openvic-android-arm64-poc.sh"
       - "docs/ANDROID_ARM64_POC.md"
       - "docs/OPENVIC_BUILD_VALIDATION.md"
+      - "data/historical/**"
+      - "scripts/bootstrap.sh"
+      - "scripts/verify.sh"
       - ".github/workflows/openvic-validation.yml"
 
 permissions:
@@ -86,7 +89,9 @@ jobs:
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
           test -x "$SDKMANAGER"
+          set +o pipefail
           yes | "$SDKMANAGER" --licenses >/dev/null
+          set -o pipefail
           "$SDKMANAGER" --install "ndk;27.2.12479018"
           echo "ANDROID_NDK_HOME=$SDK/ndk/27.2.12479018" >> "$GITHUB_ENV"
           sudo apt-get update
