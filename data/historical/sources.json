@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "sources": [
+    {
+      "id": "natural_earth_physical_10m_v5_1_1",
+      "title": "Natural Earth 1:10m Physical Vectors — land",
+      "publisher": "Natural Earth",
+      "version": "5.1.1",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "terms_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license_status": "public_domain",
+      "commercial_redistribution": true,
+      "project_role": "approved_physical_reference",
+      "limitations": [
+        "Physical geography only",
+        "Not evidence for historical political sovereignty or control",
+        "Record source release and geometry validation results"
+      ]
+    },
+    {
+      "id": "natural_earth_coastline_10m_v4_1_0",
+      "title": "Natural Earth 1:10m Physical Vectors — coastline",
+      "publisher": "Natural Earth",
+      "version": "4.1.0",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "terms_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license_status": "public_domain",
+      "commercial_redistribution": true,
+      "project_role": "approved_physical_reference",
+      "limitations": [
+        "Physical geography only",
+        "Not evidence for historical political sovereignty or control",
+        "Record source release and geometry validation results"
+      ]
+    },
+    {
+      "id": "world_historical_gazetteer_discovery",
+      "title": "World Historical Gazetteer",
+      "publisher": "World Historical Gazetteer",
+      "version": "live service; record retrieval date per import",
+      "url": "https://whgazetteer.org/",
+      "terms_url": "https://www.whgazetteer.org/licenses/",
+      "license_status": "mixed_source_licenses",
+      "commercial_redistribution": "per_record_source_review_required",
+      "project_role": "discovery_only_until_record_license_checked",
+      "limitations": [
+        "WHG curation licence does not replace underlying source licences",
+        "Preserve source namespace, attribution, record ID and licence",
+        "Reject records without commercial redistribution/adaptation rights"
+      ]
+    },
+    {
+      "id": "euratlas_historical_boundaries",
+      "title": "Euratlas historical political boundaries",
+      "publisher": "Euratlas / Duke University Libraries discovery page",
+      "version": "1700 and 1800 boundary datasets",
+      "url": "https://library.duke.edu/data/sources/euratlas",
+      "license_status": "restricted_access",
+      "commercial_redistribution": false,
+      "project_role": "excluded_from_shipped_data",
+      "limitations": [
+        "Duke page describes access limited to current Duke University students, faculty and staff",
+        "Do not copy or adapt geometry without explicit rights clearance"
+      ]
+    },
+    {
+      "id": "world_back_then_comparator",
+      "title": "World Back Then",
+      "publisher": "World Back Then",
+      "version": "live service; record retrieval date per review",
+      "url": "https://backthen.world/",
+      "license_status": "underlying_geometry_license_unverified",
+      "commercial_redistribution": "not_established",
+      "project_role": "comparative_research_only",
+      "limitations": [
+        "No geometry or text import until underlying dataset rights and provenance are independently established"
+      ]
+    }
+  ]
+}
