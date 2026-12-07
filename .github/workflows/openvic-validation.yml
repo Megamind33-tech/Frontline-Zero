@@ -76,8 +76,9 @@ jobs:
         with:
           name: openvic-linux-desktop-validation
           path: |
-            out/openvic/
-            third_party/OpenVic/out/build/linux-x64-template_debug/
+            out/openvic/diagnostics/
+            out/openvic/desktop/OpenVic.x86_64
+            out/openvic/desktop/OpenVic.pck
           if-no-files-found: warn
 
   android-arm64-extension-poc:
@@ -113,9 +114,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: openvic-android-arm64-extension-poc
-          path: |
-            third_party/OpenVic/game/bin/openvic/libopenvic.android.template_debug.arm64.so
-            out/openvic/android-arm64/
+          path: third_party/OpenVic/game/bin/openvic/libopenvic.android.template_debug.arm64.so
           if-no-files-found: warn
 
   historical-data-validation:
