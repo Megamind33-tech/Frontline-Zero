@@ -50,16 +50,27 @@ def valid_geometry(geometry: Any) -> bool:
     if kind not in {"Polygon", "MultiPolygon"} or not isinstance(coords, list) or not coords:
         return False
 
-    def walk(value: Any) -> bool:
-        if not isinstance(value, list) or not value:
+    def valid_ring(ring: Any) -> bool:
+        if not isinstance(ring, list) or len(ring) < 4:
             return False
-        if len(value) >= 2 and all(isinstance(v, (int, float)) for v in value[:2]):
-            lon, lat = value[:2]
-            return -180 <= lon <= 180 and -90 <= lat <= 90
-        return all(walk(child) for child in value)
+        points = []
+        for point in ring:
+            if not isinstance(point, list) or len(point) < 2:
+                return False
+            lon, lat = point[:2]
+            if not isinstance(lon, (int, float)) or not isinstance(lat, (int, float)):
+                return False
+            if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+                return False
+            points.append((lon, lat))
+        return points[0] == points[-1]
 
-    return walk(coords)
+    def valid_polygon(polygon: Any) -> bool:
+        return isinstance(polygon, list) and len(polygon) > 0 and all(valid_ring(ring) for ring in polygon)
 
+    if kind == "Polygon":
+        return valid_polygon(coords)
+    return all(valid_polygon(polygon) for polygon in coords)
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -112,12 +123,12 @@ def main() -> None:
     feature_collection = {
         "type": "FeatureCollection",
         "name": "Cliopatria v0.2.2 — 1750 candidate snapshot",
-        "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}},
         "features": selected
     }
     output_geojson.write_text(json.dumps(feature_collection, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     manifest = {
         "scenario_year": YEAR,
+        "coordinate_reference_system": "EPSG:4326 longitude-latitude (RFC 7946 GeoJSON coordinate order)",
         "source": SOURCE_URL,
         "source_doi": SOURCE_DOI,
         "source_version": SOURCE_VERSION,
