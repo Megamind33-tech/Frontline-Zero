@@ -27,8 +27,7 @@ cmake --build "$BUILD_ROOT/simulation" --parallel
 ctest --test-dir "$BUILD_ROOT/simulation" --output-on-failure -C Debug
 
 echo "== 2/3: desktop GDExtension build and Godot map/runtime smoke test =="
-cmake --preset linux-x64-template_debug -S "$OPENVIC"
-cmake --build "$OPENVIC/out/build/linux-x64-template_debug" --config Debug --parallel
+(cd "$OPENVIC" && cmake --preset linux-x64-template_debug && cmake --build --preset linux-x64-template_debug --parallel)
 EXTENSION="$OPENVIC/game/bin/openvic/libopenvic.linux.template_debug.x86_64.so"
 test -s "$EXTENSION"
 
