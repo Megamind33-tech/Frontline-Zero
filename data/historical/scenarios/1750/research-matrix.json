@@ -1,0 +1,18 @@
+{
+  "scenario_id": "world-1750",
+  "research_status": "not_started",
+  "regions": [
+    {"id":"africa","name":"Africa","status":"not_started","research_tracks":["polities and authority","settlements and historical toponyms","trade and caravan networks","Atlantic and Indian Ocean commerce","resistance and conflict","diplomacy and external influence"]},
+    {"id":"asia","name":"Asia","status":"not_started","research_tracks":["polities and authority","settlements and historical toponyms","overland and maritime trade","imperial frontiers and tributary relations","resistance and conflict","diplomacy"]},
+    {"id":"europe","name":"Europe","status":"not_started","research_tracks":["polities and authority","settlements and historical toponyms","trade and maritime networks","colonial possessions versus effective control","wars and diplomacy"]},
+    {"id":"north-america","name":"North America","status":"not_started","research_tracks":["Indigenous polities and confederacies","European colonial claims and effective control","settlements and historical toponyms","trade networks","resistance and conflict"]},
+    {"id":"south-america","name":"South America","status":"not_started","research_tracks":["Indigenous polities and communities","Iberian colonial administration and effective control","settlements and historical toponyms","trade networks","resistance and conflict"]},
+    {"id":"oceania","name":"Oceania","status":"not_started","research_tracks":["Indigenous polities and communities","settlements and historical toponyms","maritime networks","European exploration and claims versus presence","regional diplomacy and conflict"]}
+  ],
+  "evidence_policy": {
+    "minimum_independent_sources_per_major_polity": 2,
+    "source_types": ["peer-reviewed historical scholarship","academic or national archives","published historical atlases with explicit rights","primary sources with stable citations"],
+    "modern_country_boundaries_as_proxy": false,
+    "unverified_claims_are_playable_facts": false
+  }
+}
