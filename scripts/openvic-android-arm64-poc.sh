@@ -58,7 +58,29 @@ m = manifest.read_text()
 entries = 'android.arm64.debug = "res://bin/openvic/libopenvic.android.template_debug.arm64.so"\nandroid.arm64.release = "res://bin/openvic/libopenvic.android.template_release.arm64.so"\n'
 if "android.arm64.debug" not in m:
     manifest.write_text(m.rstrip() + "\n" + entries)
+
+dataloader_cmake = root / "extension/deps/openvic-simulation/deps/openvic-dataloader/CMakeLists.txt"
+d = dataloader_cmake.read_text()
+needle = """target_link_libraries(
+    openvic-dataloader
+    PUBLIC foonathan::dryad fmt::fmt range-v3::range-v3 vmcontainer::vmcontainer
+    PRIVATE foonathan::lexy
+)
+"""
+addition = needle + """
+if(ANDROID)
+    target_include_directories(openvic-dataloader BEFORE PRIVATE "$ENV{OPENVIC_ANDROID_LIBICONV_INCLUDE_DIR}")
+    target_link_libraries(openvic-dataloader PRIVATE "$ENV{OPENVIC_ANDROID_LIBICONV_LIBRARY}")
+endif()
+"""
+if "OPENVIC_ANDROID_LIBICONV_LIBRARY" not in d:
+    if needle not in d:
+        raise SystemExit("Could not locate expected OpenVic-Dataloader link block; inspect upstream before patching.")
+    dataloader_cmake.write_text(d.replace(needle, addition, 1))
 PY
+
+export OPENVIC_ANDROID_LIBICONV_INCLUDE_DIR="$ICONV_PREFIX/include"
+export OPENVIC_ANDROID_LIBICONV_LIBRARY="$ICONV_PREFIX/lib/libiconv.a"
 
 cmake -S "$OPENVIC" -B "$BUILD_DIR" -G Ninja \
   -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
@@ -68,9 +90,7 @@ cmake -S "$OPENVIC" -B "$BUILD_DIR" -G Ninja \
   -DGODOTCPP_TARGET=template_debug \
   -DGODOTCPP_PRECISION=single \
   -DGODOTCPP_DEFAULT_API_VERSION=4.7 \
-  -DOPENVIC_USE_PCH=OFF \
-  -DCMAKE_CXX_FLAGS="-I$ICONV_PREFIX/include" \
-  -DCMAKE_SHARED_LINKER_FLAGS="-L$ICONV_PREFIX/lib -liconv"
+  -DOPENVIC_USE_PCH=OFF
 
 cmake --build "$BUILD_DIR" --target openvic --parallel
 LIB="$OPENVIC/game/bin/openvic/libopenvic.android.template_debug.arm64.so"
