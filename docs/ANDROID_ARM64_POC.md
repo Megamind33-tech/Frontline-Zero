@@ -2,7 +2,7 @@
 
 **Status: scaffolded; cross-compile and device load pending.** This is deliberately not described as Android support.
 
-The pinned OpenVic revision has desktop-only CMake presets and its committed `game/bin/openvic.gdextension` manifest declares Linux, Windows and macOS libraries only. Its root CMake platform switch rejects Android. The script `scripts/openvic-android-arm64-poc.sh` applies a narrow, temporary patch inside the checked-out OpenVic submodule worktree: it adds an Android output-name branch and ARM64 debug/release manifest entries without changing the pinned upstream commit.
+The pinned OpenVic revision has desktop-only CMake presets and its committed `game/bin/openvic.gdextension` manifest declares Linux, Windows and macOS libraries only. Its root CMake platform switch rejects Android. The script `scripts/openvic-android-arm64-poc.sh` applies a narrow, temporary patch inside the checked-out OpenVic submodule worktree: it adds an Android output-name branch and ARM64 debug/release manifest entries, and temporarily wires GNU libiconv into OpenVic-Dataloader for Android without changing any pinned upstream commit.
 
 ## Build
 
@@ -11,7 +11,7 @@ The pinned OpenVic revision has desktop-only CMake presets and its committed `ga
 3. Run `bash scripts/openvic-android-arm64-poc.sh`.
 4. Confirm the generated shared object is ELF AArch64 and archive its SHA-256 and build log.
 
-The script does not commit a modified OpenVic submodule pointer or vendor upstream code into the parent repository. It fetches GNU libiconv 1.19 from the GNU archive, verifies SHA-256 before building, and links the static library only for this Android experiment. GNU libiconv's library is LGPL-licensed; any distributable build must include the applicable notices and satisfy the licence's relinking/source obligations.
+The script does not commit a modified OpenVic submodule pointer or vendor upstream code into the parent repository. It fetches GNU libiconv 1.19 from the GNU archive, verifies SHA-256 before building, then applies a temporary OpenVic-Dataloader CMake patch to add the correct include path and static library link only for this Android experiment. GNU libiconv's library is LGPL-licensed; any distributable build must include the applicable notices and satisfy the licence's relinking/source obligations.
 
 ## Acceptance gates after cross-compilation
 
