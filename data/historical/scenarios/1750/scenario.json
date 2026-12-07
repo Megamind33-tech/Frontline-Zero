@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "scenario_id": "world-1750",
+  "title": "The World in 1750",
+  "scenario_year": 1750,
+  "simulation_epoch": "1750-01-01",
+  "historical_date_precision": "year",
+  "research_window": {
+    "start_year": 1700,
+    "end_year": 1815
+  },
+  "geography": {
+    "physical_base": "natural_earth_physical_10m_v5_1_1",
+    "political_boundaries_source": null,
+    "modern_political_borders_as_historical_evidence": false
+  },
+  "data_policy": {
+    "historical_places": "attestation_based",
+    "polities": "evidence_backed_temporal_records",
+    "sovereignty_and_effective_control_are_separate": true,
+    "tributary_and_claimed_relations_are_separate": true,
+    "uncertain_or_disputed_claims_must_be_preserved": true,
+    "unlicensed_or_nonredistributable_records_must_not_be_shipped": true
+  },
+  "world_coverage": {
+    "scope": "global",
+    "continents": ["Africa", "Asia", "Europe", "North America", "South America", "Oceania"],
+    "completion_status": "research_scaffold",
+    "regions": []
+  },
+  "campaign_data": {
+    "polities": [],
+    "places": [],
+    "routes": [],
+    "trade_networks": [],
+    "conflicts": [],
+    "diplomatic_relations": []
+  },
+  "provenance": {
+    "source_registry": "../../sources.json",
+    "record_schema": "../../schema/historical-place-attestation.schema.json",
+    "polity_schema": "../../schema/polity.schema.json",
+    "source_register": "../../SOURCE_REGISTER.md"
+  }
+}
