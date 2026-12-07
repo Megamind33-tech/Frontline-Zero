@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://frontline-zero.invalid/schema/historical-place-attestation.schema.json",
+  "title": "Historical place source attestation",
+  "description": "One source's claim about a place. Multiple attestations may refer to the same historical place; never collapse their dates, names, coordinates or rights into an unqualified master fact.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "source_id",
+    "source_namespace",
+    "source_record_id",
+    "retrieved_on",
+    "name",
+    "source_url",
+    "license",
+    "redistributable",
+    "evidence"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$" },
+    "historical_place_id": { "type": ["string", "null"] },
+    "source_id": { "type": "string", "minLength": 1 },
+    "source_namespace": { "type": "string", "minLength": 1 },
+    "source_record_id": { "type": "string", "minLength": 1 },
+    "retrieved_on": { "type": "string", "format": "date" },
+    "name": { "type": "string", "minLength": 1 },
+    "name_variants": { "type": "array", "items": { "type": "string" } },
+    "place_type": { "type": ["string", "null"] },
+    "coordinates": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["longitude", "latitude"],
+      "properties": {
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "precision_meters": { "type": ["number", "null"], "exclusiveMinimum": 0 }
+      }
+    },
+    "valid_from": { "type": ["string", "null"], "format": "date" },
+    "valid_to": { "type": ["string", "null"], "format": "date" },
+    "temporal_precision": { "type": ["string", "null"], "enum": ["day", "month", "year", "decade", "century", "unknown", null] },
+    "source_url": { "type": "string", "format": "uri" },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spdx_id", "url", "permits_commercial", "permits_adaptation"],
+      "properties": {
+        "spdx_id": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "permits_commercial": { "type": "boolean" },
+        "permits_adaptation": { "type": "boolean" },
+        "attribution_required": { "type": "boolean" },
+        "share_alike": { "type": "boolean" },
+        "custom_terms": { "type": ["string", "null"] }
+      }
+    },
+    "redistributable": { "type": "boolean" },
+    "attribution_text": { "type": ["string", "null"] },
+    "evidence": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "confidence": { "type": "string", "enum": ["high", "medium", "low", "disputed"] },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "redistributable": { "const": true } }, "required": ["redistributable"] },
+      "then": { "properties": { "license": { "properties": { "permits_commercial": { "const": true }, "permits_adaptation": { "const": true } } } } }
+    }
+  ]
+}
