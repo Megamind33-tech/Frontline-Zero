@@ -14,7 +14,21 @@ First campaign snapshot: **1750**. Research window: 1700–1815. Intended covera
 - Explicit exclusion: do not use Natural Earth's contemporary political borders as 18th-century sovereignty or control boundaries.
 - Caveat: Natural Earth warns users to review source/manipulation notes and disclaims accuracy guarantees. Preserve release metadata and run geometry validation after download.
 
-The initial import manifest is `physical_layers.json`. No raw GIS archive is copied into this commit.
+The initial physical import manifest is `physical_layers.json`. Cliopatria v0.2.2 is the approved candidate source for historical political polygons, but its GeoJSON has not yet been imported into the game. No raw GIS archive is copied into this commit.
+
+## Candidate historical political geometry
+
+### Seshat Cliopatria v0.2.2
+
+- Repository: https://github.com/Seshat-Global-History-Databank/cliopatria/tree/v0.2.2
+- Version DOI: https://doi.org/10.5281/zenodo.24518977
+- Research paper: https://doi.org/10.1038/s41597-025-04516-9
+- Licence: CC BY 4.0. Commercial redistribution and adaptation are permitted with attribution and indication of changes.
+- Dataset structure: GeoJSON features with `Name`, `FromYear`, `ToYear`, `Area`, `Type`, `Wikipedia`, `SeshatID`, `MemberOf` and geometry.
+- Intended use: candidate global polity list and historical polygon baseline for the 1750 scenario.
+- Import rule: include only rows whose recorded interval contains 1750 (`FromYear <= 1750 <= ToYear`); never interpolate a missing interval. Preserve the original fields and add provenance/validation metadata.
+- Limitations: sampling intervals vary by region; polygons are approximate reconstructions from historical map images; border uncertainty and disputes are not encoded; scale/duration choices omit some smaller or shorter-lived polities. The research paper documents these constraints.
+- Decision: approved as a candidate starting layer, not as definitive historical truth. Every polity and geometry must be checked against regional scholarship, and uncertainty/authority relationships must be represented separately in Frontline Zero.
 
 ## Historical place discovery
 
