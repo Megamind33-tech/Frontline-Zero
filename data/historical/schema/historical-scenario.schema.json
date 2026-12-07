@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://frontline-zero.invalid/schema/historical-scenario.schema.json",
+  "title": "Historical campaign scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scenario_id", "title", "scenario_year", "simulation_epoch", "historical_date_precision", "research_window", "geography", "data_policy", "world_coverage", "campaign_data", "provenance"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "scenario_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "scenario_year": { "type": "integer", "minimum": 1 },
+    "simulation_epoch": { "type": "string", "format": "date" },
+    "historical_date_precision": { "enum": ["day", "month", "year", "decade", "century"] },
+    "research_window": {
+      "type": "object",
+      "required": ["start_year", "end_year"],
+      "properties": {
+        "start_year": { "type": "integer" },
+        "end_year": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "geography": {
+      "type": "object",
+      "required": ["physical_base", "political_boundaries_source", "political_geometry_status", "modern_political_borders_as_historical_evidence"],
+      "properties": {
+        "physical_base": { "type": "string" },
+        "political_boundaries_source": { "type": ["string", "null"] },
+        "political_geometry_status": { "enum": ["not_selected", "candidate_not_imported", "imported_pending_review", "reviewed"] },
+        "modern_political_borders_as_historical_evidence": { "const": false }
+      },
+      "additionalProperties": false
+    },
+    "data_policy": {
+      "type": "object",
+      "required": ["historical_places", "polities", "sovereignty_and_effective_control_are_separate", "tributary_and_claimed_relations_are_separate", "uncertain_or_disputed_claims_must_be_preserved", "unlicensed_or_nonredistributable_records_must_not_be_shipped"],
+      "properties": {
+        "historical_places": { "type": "string" },
+        "polities": { "type": "string" },
+        "sovereignty_and_effective_control_are_separate": { "const": true },
+        "tributary_and_claimed_relations_are_separate": { "const": true },
+        "uncertain_or_disputed_claims_must_be_preserved": { "const": true },
+        "unlicensed_or_nonredistributable_records_must_not_be_shipped": { "const": true }
+      },
+      "additionalProperties": false
+    },
+    "world_coverage": {
+      "type": "object",
+      "required": ["scope", "continents", "completion_status", "regions"],
+      "properties": {
+        "scope": { "const": "global" },
+        "continents": { "type": "array", "minItems": 6, "uniqueItems": true, "items": { "enum": ["Africa", "Asia", "Europe", "North America", "South America", "Oceania"] } },
+        "completion_status": { "enum": ["research_scaffold", "in_progress", "review_ready", "complete"] },
+        "regions": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": false
+    },
+    "campaign_data": {
+      "type": "object",
+      "required": ["polities", "places", "routes", "trade_networks", "conflicts", "diplomatic_relations"],
+      "properties": {
+        "polities": { "type": "array", "items": { "type": "object" } },
+        "places": { "type": "array", "items": { "type": "object" } },
+        "routes": { "type": "array", "items": { "type": "object" } },
+        "trade_networks": { "type": "array", "items": { "type": "object" } },
+        "conflicts": { "type": "array", "items": { "type": "object" } },
+        "diplomatic_relations": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_registry", "record_schema", "polity_schema", "source_register", "scenario_schema", "research_matrix", "cliopatria_source", "cliopatria_importer"],
+      "properties": {
+        "source_registry": { "type": "string" },
+        "record_schema": { "type": "string" },
+        "polity_schema": { "type": "string" },
+        "source_register": { "type": "string" },
+        "scenario_schema": { "type": "string" },
+        "research_matrix": { "type": "string" },
+        "cliopatria_source": { "type": "string", "format": "uri" },
+        "cliopatria_importer": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

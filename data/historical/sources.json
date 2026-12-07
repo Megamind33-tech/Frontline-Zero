@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "sources": [
+    {
+      "id": "natural_earth_physical_10m_v5_1_1",
+      "title": "Natural Earth 1:10m Physical Vectors — land",
+      "publisher": "Natural Earth",
+      "version": "5.1.1",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "terms_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license_status": "public_domain",
+      "commercial_redistribution": true,
+      "project_role": "approved_physical_reference",
+      "limitations": [
+        "Physical geography only",
+        "Not evidence for historical political sovereignty or control",
+        "Record source release and geometry validation results"
+      ]
+    },
+    {
+      "id": "natural_earth_coastline_10m_v4_1_0",
+      "title": "Natural Earth 1:10m Physical Vectors — coastline",
+      "publisher": "Natural Earth",
+      "version": "4.1.0",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "terms_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license_status": "public_domain",
+      "commercial_redistribution": true,
+      "project_role": "approved_physical_reference",
+      "limitations": [
+        "Physical geography only",
+        "Not evidence for historical political sovereignty or control",
+        "Record source release and geometry validation results"
+      ]
+    },
+    {
+      "id": "world_historical_gazetteer_discovery",
+      "title": "World Historical Gazetteer",
+      "publisher": "World Historical Gazetteer",
+      "version": "WHG v4 / API docs reviewed 2026-12-07",
+      "url": "https://whgazetteer.org/",
+      "terms_url": "https://www.whgazetteer.org/licenses/",
+      "license_status": "mixed_source_licenses",
+      "commercial_redistribution": "per_record_source_review_required",
+      "project_role": "discovery_and_conditional_import",
+      "limitations": [
+        "WHG curation licence does not replace underlying source licences",
+        "Preserve source namespace, attribution, record ID and licence",
+        "Reject records without commercial redistribution/adaptation rights"
+      ],
+      "api_url": "https://docs.whgazetteer.org/content/technical/apis.html",
+      "documentation_license_url": "https://docs.whgazetteer.org/content/license.html",
+      "import_requirements": [
+        "Read the per-record or per-response attribution object; Entity API and multi-record API attribution shapes differ",
+        "Require redistributable=true",
+        "Require license permits commercial use and adaptation",
+        "Review share-alike and attribution obligations for compatibility",
+        "Preserve source namespace, source record ID, rights holder, source URL, SPDX ID, licence URL, attribution and retrieval date",
+        "Reject HTTP 451 records from data import; obtain from source only under its own terms",
+        "Retry HTTP 503; do not treat it as missing data",
+        "Treat reconciliation candidates as suggestions requiring human historical review",
+        "Check historical temporal bounds independently; current coordinates and names do not prove presence in 1750"
+      ],
+      "licence_change_note": "WHG's own curation layer was CC-BY-NC 4.0 through 2026-09-30; content published from 2026-10-01 is CC-BY-4.0. Previously distributed copies retain prior terms. Underlying source licences remain independent."
+    },
+    {
+      "id": "euratlas_historical_boundaries",
+      "title": "Euratlas historical political boundaries",
+      "publisher": "Euratlas / Duke University Libraries discovery page",
+      "version": "1700 and 1800 boundary datasets",
+      "url": "https://library.duke.edu/data/sources/euratlas",
+      "license_status": "restricted_access",
+      "commercial_redistribution": false,
+      "project_role": "excluded_from_shipped_data",
+      "limitations": [
+        "Duke page describes access limited to current Duke University students, faculty and staff",
+        "Do not copy or adapt geometry without explicit rights clearance"
+      ]
+    },
+    {
+      "id": "world_back_then_comparator",
+      "title": "World Back Then",
+      "publisher": "World Back Then",
+      "version": "live service; record retrieval date per review",
+      "url": "https://backthen.world/",
+      "license_status": "underlying_geometry_license_unverified",
+      "commercial_redistribution": "not_established",
+      "project_role": "comparative_research_only",
+      "limitations": [
+        "No geometry or text import until underlying dataset rights and provenance are independently established"
+      ]
+    },
+    {
+      "id": "seshat_cliopatria_v0_2_2",
+      "title": "Cliopatria — worldwide historical polity boundaries",
+      "publisher": "Seshat: Global History Databank",
+      "authors": [
+        "Ed Chalstrey",
+        "James Bennett",
+        "Erin Mutch"
+      ],
+      "version": "v0.2.2",
+      "released_on": "2026-11-25",
+      "url": "https://github.com/Seshat-Global-History-Databank/cliopatria/tree/v0.2.2",
+      "doi": "https://doi.org/10.5281/zenodo.24518977",
+      "paper_doi": "https://doi.org/10.1038/s41597-025-04516-9",
+      "license_status": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_redistribution": true,
+      "adaptation": true,
+      "attribution_required": true,
+      "project_role": "approved_candidate_historical_polity_geometry",
+      "intended_use": "candidate geometry and dated polity list for 1750; independent historical review required",
+      "limitations": [
+        "Temporal sampling varies by region and source map; do not assume a row exists for every year",
+        "Only use a feature when FromYear <= 1750 <= ToYear; do not interpolate across gaps",
+        "Polygons are approximate reconstructions digitised from historical maps",
+        "The initial dataset does not encode border uncertainty or territorial disputes",
+        "Some polities are omitted because of the source dataset's scale and duration thresholds",
+        "Use as a candidate baseline, not an unquestioned final boundary authority",
+        "Preserve Type, MemberOf, FromYear, ToYear, Wikipedia and SeshatID attributes"
+      ],
+      "attribution_text": "Seshat Cliopatria, Seshat: Global History Databank, version v0.2.2 (2026), https://doi.org/10.5281/zenodo.24518977, licensed under CC BY 4.0. Changes made: filtered to the 1750 snapshot and adapted for Frontline Zero.",
+      "data_file": "cliopatria.geojson.zip",
+      "data_file_sha256": null,
+      "source_snapshot_commit": "v0.2.2"
+    },
+    {
+      "id": "met_museum_guinea_coast_1600_1800",
+      "title": "Guinea Coast, 1600–1800 A.D.",
+      "publisher": "The Metropolitan Museum of Art, Heilbrunn Timeline of Art History",
+      "url": "https://artistproject.metmuseum.org/toah/ht/09/afg.html",
+      "license_status": "reference_only_rights_not_cleared_for_republication",
+      "project_role": "historical_research_reference",
+      "use_rule": "Use factual chronology as a lead with citation; do not copy page text or images into shipped data.",
+      "relevant_facts": [
+        "Asante formation and expansion during the 18th century",
+        "Rise of the Fon kingdom of Dahomey during the 18th century",
+        "Yoruba Oyo state active from the 17th to early 19th century",
+        "Benin royal court chronology spans 13th century to 1897"
+      ]
+    },
+    {
+      "id": "cambridge_aidoo_asante_1977",
+      "title": "Order and Conflict in the Asante Empire: A Study in Interest Group Relations",
+      "author": "Agnes A. Aidoo",
+      "publisher": "African Studies Review, Cambridge University Press",
+      "published": "1977",
+      "doi": "https://doi.org/10.2307/523860",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2E63632ACFBA70F02AA57B0AB757140D/S0002020600019338a.pdf/order_and_conflict_in_the_asante_empire_a_study_in_interest_group_relations.pdf",
+      "license_status": "reference_only_rights_not_cleared_for_republication",
+      "project_role": "historical_research_reference",
+      "use_rule": "Cite factual findings; do not redistribute article PDF or reproduce its prose.",
+      "relevant_facts": [
+        "Asante emerged around 1700 from a confederation of chiefdoms",
+        "Opoku Ware I reigned 1717–1750",
+        "Asante's expansion and administrative development are described across the 18th century"
+      ]
+    },
+    {
+      "id": "oer_project_world_history_1750_map",
+      "title": "1750 CE Political Map",
+      "publisher": "OER Project / World History Project",
+      "url": "https://www.oerproject.com/OER-Materials/OER-Media/Images/WHP-Maps/1750-layer-2",
+      "license_status": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_redistribution": true,
+      "adaptation": true,
+      "attribution_required": true,
+      "project_role": "global_cross_check_reference",
+      "use_rule": "Use as a broad comparison and educational reference, not as the sole source of boundaries or as a substitute for regional scholarship.",
+      "attribution_text": "OER Project, 1750 CE Political Map, CC BY 4.0."
+    },
+    {
+      "id": "cambridge_priestley_wilks_asante_chronology_2009",
+      "title": "The Ashanti Kings in the Eighteenth Century: A Revised Chronology",
+      "authors": [
+        "Margaret Priestley",
+        "Ivor Wilks"
+      ],
+      "publisher": "The Journal of African History, Cambridge University Press",
+      "published_online": "2009-01-22",
+      "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/ashanti-kings-in-the-eighteenth-century-a-revised-chronology/2CD4BDE52077ACA65453B83FF826B636",
+      "license_status": "reference_only_rights_not_cleared_for_republication",
+      "project_role": "historical_research_reference",
+      "use_rule": "Use for chronology critique and factual citation; do not reproduce article text.",
+      "relevant_facts": [
+        "Published study revises the chronology of eighteenth-century Ashanti kings",
+        "Warns that standard chronologies differ and that early accounts by Bowdich and Dupuis have limitations"
+      ]
+    }
+  ]
+}

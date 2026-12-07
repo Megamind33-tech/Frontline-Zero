@@ -1,0 +1,146 @@
+name: OpenVic validation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+      - empire-strategy-foundation
+  push:
+    branches:
+      - openvic-desktop-android-poc
+    paths:
+      - ".gitmodules"
+      - "third_party/OpenVic"
+      - "scripts/openvic-validate.sh"
+      - "scripts/openvic-android-arm64-poc.sh"
+      - "docs/ANDROID_ARM64_POC.md"
+      - "docs/OPENVIC_BUILD_VALIDATION.md"
+      - "data/historical/**"
+      - "scripts/validate-historical-data.py"
+      - "scripts/build-cliopatria-1750.py"
+      - "scripts/fetch-and-build-cliopatria-1750.sh"
+      - "scripts/bootstrap.sh"
+      - "scripts/verify.sh"
+      - ".github/workflows/openvic-validation.yml"
+
+concurrency:
+  group: openvic-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  desktop-and-independent-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout with all nested submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build python3 pkg-config libtbb-dev unzip wget
+
+      - name: Install Godot 4.7.2 and Linux export template
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=4.7.2
+          BASE="https://github.com/godotengine/godot-builds/releases/download/${VERSION}-stable"
+          wget -q "$BASE/Godot_v${VERSION}-stable_linux.x86_64.zip" -O /tmp/godot.zip
+          wget -q "$BASE/Godot_v${VERSION}-stable_export_templates.tpz" -O /tmp/templates.tpz
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v${VERSION}-stable_linux.x86_64
+          echo "GODOT_BIN=/tmp/godot/Godot_v${VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/.local/share/godot/export_templates/${VERSION}.stable"
+          unzip -q /tmp/templates.tpz 'templates/linux_debug.x86_64' -d /tmp/godot-templates
+          cp /tmp/godot-templates/templates/linux_debug.x86_64 "$HOME/.local/share/godot/export_templates/${VERSION}.stable/"
+
+      - name: Record recursive submodule state
+        run: |
+          git submodule status --recursive
+          test -f third_party/OpenVic/extension/deps/openvic-simulation/CMakeLists.txt
+
+      - name: Build simulation, test map/runtime, and export desktop
+        run: bash scripts/openvic-validate.sh
+
+      - name: Upload validation logs and desktop build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openvic-linux-desktop-validation
+          path: |
+            out/openvic/diagnostics/
+            out/openvic/desktop/OpenVic.x86_64
+            out/openvic/desktop/OpenVic.pck
+          if-no-files-found: warn
+
+  android-arm64-extension-poc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout with all nested submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install Android SDK and NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          set -o pipefail
+          "$SDKMANAGER" --install "ndk;27.2.12479018"
+          echo "ANDROID_NDK_HOME=$SDK/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build python3 pkg-config
+
+      - name: Cross-compile OpenVic GDExtension for Android ARM64
+        run: bash scripts/openvic-android-arm64-poc.sh
+
+      - name: Upload ARM64 extension proof of concept
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openvic-android-arm64-extension-poc
+          path: third_party/OpenVic/game/bin/openvic/libopenvic.android.template_debug.arm64.so
+          if-no-files-found: warn
+
+  historical-data-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install JSON Schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+
+      - name: Validate the 1750 scenario, source registry and campaign records
+        run: python scripts/validate-historical-data.py
+
+      - name: Fetch and extract pinned Cliopatria 1750 candidate geometry
+        run: bash scripts/fetch-and-build-cliopatria-1750.sh
+
+      - name: Upload 1750 candidate geometry and provenance manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: cliopatria-1750-candidate-geometry
+          path: out/historical/1750/
+          if-no-files-found: error

@@ -1,0 +1,144 @@
+{
+  "scenario_id": "world-1750",
+  "research_status": "in_progress",
+  "regions": [
+    {
+      "id": "africa",
+      "name": "Africa",
+      "status": "in_progress",
+      "research_tracks": [
+        "polities and authority",
+        "settlements and historical toponyms",
+        "trade and caravan networks",
+        "Atlantic and Indian Ocean commerce",
+        "resistance and conflict",
+        "diplomacy and external influence"
+      ],
+      "research_areas": [
+        {
+          "id": "west-africa-guinea-coast",
+          "status": "lead_identification",
+          "candidate_polities": [
+            "Asante",
+            "Oyo",
+            "Dahomey",
+            "Benin"
+          ],
+          "research_note": "../../research-notes/west-africa-1750.md",
+          "ready_for_gameplay": false,
+          "outstanding": [
+            "second independent specialist sources for Oyo, Dahomey and Benin",
+            "1750 authority and ruler evidence",
+            "regional review of Cliopatria geometry",
+            "settlement and trade-node research"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asia",
+      "name": "Asia",
+      "status": "not_started",
+      "research_tracks": [
+        "polities and authority",
+        "settlements and historical toponyms",
+        "overland and maritime trade",
+        "imperial frontiers and tributary relations",
+        "resistance and conflict",
+        "diplomacy"
+      ]
+    },
+    {
+      "id": "europe",
+      "name": "Europe",
+      "status": "not_started",
+      "research_tracks": [
+        "polities and authority",
+        "settlements and historical toponyms",
+        "trade and maritime networks",
+        "colonial possessions versus effective control",
+        "wars and diplomacy"
+      ]
+    },
+    {
+      "id": "north-america",
+      "name": "North America",
+      "status": "not_started",
+      "research_tracks": [
+        "Indigenous polities and confederacies",
+        "European colonial claims and effective control",
+        "settlements and historical toponyms",
+        "trade networks",
+        "resistance and conflict"
+      ]
+    },
+    {
+      "id": "south-america",
+      "name": "South America",
+      "status": "not_started",
+      "research_tracks": [
+        "Indigenous polities and communities",
+        "Iberian colonial administration and effective control",
+        "settlements and historical toponyms",
+        "trade networks",
+        "resistance and conflict"
+      ]
+    },
+    {
+      "id": "oceania",
+      "name": "Oceania",
+      "status": "not_started",
+      "research_tracks": [
+        "Indigenous polities and communities",
+        "settlements and historical toponyms",
+        "maritime networks",
+        "European exploration and claims versus presence",
+        "regional diplomacy and conflict"
+      ]
+    }
+  ],
+  "evidence_policy": {
+    "minimum_independent_sources_per_major_polity": 2,
+    "source_types": [
+      "peer-reviewed historical scholarship",
+      "academic or national archives",
+      "published historical atlases with explicit rights",
+      "primary sources with stable citations"
+    ],
+    "modern_country_boundaries_as_proxy": false,
+    "unverified_claims_are_playable_facts": false
+  },
+  "source_candidates": [
+    {
+      "source_id": "seshat_cliopatria_v0_2_2",
+      "role": "candidate_global_polity_geometry",
+      "status": "registered_not_yet_extracted",
+      "rights": "CC-BY-4.0",
+      "review_rule": "Filter exact inclusive intervals containing 1750; validate regionally; preserve uncertainty caveats"
+    },
+    {
+      "source_id": "natural_earth_physical_10m_v5_1_1",
+      "role": "physical_land_geometry",
+      "status": "approved_not_yet_imported",
+      "rights": "public_domain"
+    },
+    {
+      "source_id": "world_historical_gazetteer_discovery",
+      "role": "historical_place_discovery",
+      "status": "rights_review_required_per_record",
+      "rights": "mixed_source_licenses"
+    }
+  ],
+  "research_rules": {
+    "minimum_independent_sources_per_major_polity": 2,
+    "source_types": [
+      "peer-reviewed historical scholarship",
+      "academic or national archives",
+      "published historical atlases with explicit rights",
+      "primary sources with stable citations"
+    ],
+    "modern_country_boundaries_as_proxy": false,
+    "unverified_claims_are_playable_facts": false,
+    "candidate_map_boundaries_are_not_final_truth": true
+  }
+}
