@@ -1,6 +1,6 @@
 # Open-source foundation audit
 
-**Status:** research decision; no upstream source copied into this repository  
+**Status:** OpenVic adopted as a pinned Git submodule; see [OPENVIC_INTEGRATION.md](OPENVIC_INTEGRATION.md)  
 **Existing branch:** `empire-strategy-foundation`  
 **Historical world:** not yet populated; no fictional provinces or invented powers are approved
 
@@ -14,7 +14,7 @@ The strongest candidate to investigate as the primary game foundation is **OpenV
 
 OpenVic is MIT-licensed, not GPL. MIT is permissive and allows commercial adaptation with preservation of its copyright and license notice. We may license our own original project under GPLv3 if that is the chosen public-source policy, while retaining third-party notices and respecting every dependency and asset license.
 
-**Do not copy or merge OpenVic wholesale yet.** Its current documented build presets are Windows, Linux and macOS; Android support for its C++ GDExtension is not established by the inspected build instructions. Its map and simulation code also have dependencies on OpenVic-specific C++ singletons and data formats. A mobile build and dependency audit are mandatory before adopting it as the production base.
+OpenVic is now pinned as a Git submodule at `third_party/OpenVic`, commit `d035891063a6925021fc36f9eaa0e00456b32774`. This is a reproducible upstream dependency, not a wholesale merge or a claim that it has been adapted to our campaign. Its current documented build presets are Windows, Linux and macOS; Android support for its C++ GDExtension is not established by the inspected build instructions. Its map and simulation code also have dependencies on OpenVic-specific C++ singletons and data formats. A mobile build and dependency audit are mandatory before shipping it as the production base.
 
 ## Candidate assessment
 
@@ -69,4 +69,4 @@ OpenVic is MIT-licensed, not GPL. MIT is permissive and allows commercial adapta
 - Natural Earth terms: https://www.naturalearthdata.com/about/terms-of-use/
 - Godot license: https://godotengine.org/license/
 
-**Validation note:** This is a source and license triage, not a successful build or Android compatibility certification. No upstream code has been copied into this branch.
+**Validation note:** OpenVic is pinned as a Git submodule, but has not yet been recursively cloned or built in a local working tree. This is not an Android compatibility certification. No upstream source files have been copied into the parent repository.
