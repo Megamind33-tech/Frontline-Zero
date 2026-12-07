@@ -3,7 +3,7 @@ extends Control
 # First strategic-layer prototype. This scene is intentionally separate from
 # the verified tactical battle scene; it does not replace main.tscn.
 class ProvinceMap extends Control:
-	var controller: Control
+	var controller
 	var provinces: Array[Dictionary] = []
 	var selected_id := "coast"
 	const FONT_SIZE := 15
