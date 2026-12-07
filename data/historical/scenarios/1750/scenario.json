@@ -11,8 +11,9 @@
   },
   "geography": {
     "physical_base": "natural_earth_physical_10m_v5_1_1",
-    "political_boundaries_source": null,
-    "modern_political_borders_as_historical_evidence": false
+    "political_boundaries_source": "seshat_cliopatria_v0_2_2",
+    "modern_political_borders_as_historical_evidence": false,
+    "political_geometry_status": "candidate_not_imported"
   },
   "data_policy": {
     "historical_places": "attestation_based",
@@ -49,6 +50,8 @@
     "polity_schema": "../../schema/polity.schema.json",
     "source_register": "../../SOURCE_REGISTER.md",
     "scenario_schema": "../../schema/historical-scenario.schema.json",
-    "research_matrix": "research-matrix.json"
+    "research_matrix": "research-matrix.json",
+    "cliopatria_source": "https://doi.org/10.5281/zenodo.24518977",
+    "cliopatria_importer": "../../../scripts/build-cliopatria-1750.py"
   }
 }
