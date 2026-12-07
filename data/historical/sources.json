@@ -38,17 +38,31 @@
       "id": "world_historical_gazetteer_discovery",
       "title": "World Historical Gazetteer",
       "publisher": "World Historical Gazetteer",
-      "version": "live service; record retrieval date per import",
+      "version": "WHG v4 / API docs reviewed 2026-12-07",
       "url": "https://whgazetteer.org/",
       "terms_url": "https://www.whgazetteer.org/licenses/",
       "license_status": "mixed_source_licenses",
       "commercial_redistribution": "per_record_source_review_required",
-      "project_role": "discovery_only_until_record_license_checked",
+      "project_role": "discovery_and_conditional_import",
       "limitations": [
         "WHG curation licence does not replace underlying source licences",
         "Preserve source namespace, attribution, record ID and licence",
         "Reject records without commercial redistribution/adaptation rights"
-      ]
+      ],
+      "api_url": "https://docs.whgazetteer.org/content/technical/apis.html",
+      "documentation_license_url": "https://docs.whgazetteer.org/content/license.html",
+      "import_requirements": [
+        "Read the per-record or per-response attribution object; Entity API and multi-record API attribution shapes differ",
+        "Require redistributable=true",
+        "Require license permits commercial use and adaptation",
+        "Review share-alike and attribution obligations for compatibility",
+        "Preserve source namespace, source record ID, rights holder, source URL, SPDX ID, licence URL, attribution and retrieval date",
+        "Reject HTTP 451 records from data import; obtain from source only under its own terms",
+        "Retry HTTP 503; do not treat it as missing data",
+        "Treat reconciliation candidates as suggestions requiring human historical review",
+        "Check historical temporal bounds independently; current coordinates and names do not prove presence in 1750"
+      ],
+      "licence_change_note": "WHG's own curation layer was CC-BY-NC 4.0 through 2026-09-30; content published from 2026-10-01 is CC-BY-4.0. Previously distributed copies retain prior terms. Underlying source licences remain independent."
     },
     {
       "id": "euratlas_historical_boundaries",
