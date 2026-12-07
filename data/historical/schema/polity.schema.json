@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://frontline-zero.invalid/schema/historical-polity.schema.json",
+  "title": "Historical polity record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "names", "valid_from", "sources", "confidence"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$" },
+    "names": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "language_or_context", "valid_from"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "language_or_context": { "type": "string", "minLength": 1 },
+          "valid_from": { "type": "string", "format": "date" },
+          "valid_to": { "type": ["string", "null"], "format": "date" }
+        }
+      }
+    },
+    "polity_type": { "type": "string", "enum": ["empire", "kingdom", "sultanate", "caliphate", "republic", "city_state", "confederacy", "chiefdom", "tribal_polity", "indigenous_government", "other", "uncertain"] },
+    "valid_from": { "type": "string", "format": "date" },
+    "valid_to": { "type": ["string", "null"], "format": "date" },
+    "authority_relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["relation", "other_polity_id", "sources"],
+        "properties": {
+          "relation": { "type": "string", "enum": ["sovereign", "suzerain", "tributary", "autonomous", "contested", "allied", "occupied", "claimed"] },
+          "other_polity_id": { "type": "string" },
+          "valid_from": { "type": ["string", "null"], "format": "date" },
+          "valid_to": { "type": ["string", "null"], "format": "date" },
+          "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    },
+    "geometry_ref": { "type": ["string", "null"] },
+    "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "confidence": { "type": "string", "enum": ["high", "medium", "low", "disputed"] },
+    "notes": { "type": "string" }
+  }
+}
