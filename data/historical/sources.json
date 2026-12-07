@@ -171,6 +171,24 @@
       "project_role": "global_cross_check_reference",
       "use_rule": "Use as a broad comparison and educational reference, not as the sole source of boundaries or as a substitute for regional scholarship.",
       "attribution_text": "OER Project, 1750 CE Political Map, CC BY 4.0."
+    },
+    {
+      "id": "cambridge_priestley_wilks_asante_chronology_2009",
+      "title": "The Ashanti Kings in the Eighteenth Century: A Revised Chronology",
+      "authors": [
+        "Margaret Priestley",
+        "Ivor Wilks"
+      ],
+      "publisher": "The Journal of African History, Cambridge University Press",
+      "published_online": "2009-01-22",
+      "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/ashanti-kings-in-the-eighteenth-century-a-revised-chronology/2CD4BDE52077ACA65453B83FF826B636",
+      "license_status": "reference_only_rights_not_cleared_for_republication",
+      "project_role": "historical_research_reference",
+      "use_rule": "Use for chronology critique and factual citation; do not reproduce article text.",
+      "relevant_facts": [
+        "Published study revises the chronology of eighteenth-century Ashanti kings",
+        "Warns that standard chronologies differ and that early accounts by Bowdich and Dupuis have limitations"
+      ]
     }
   ]
 }
