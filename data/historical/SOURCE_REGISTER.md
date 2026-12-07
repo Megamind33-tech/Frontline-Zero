@@ -1,6 +1,6 @@
 # Historical-world source register
 
-Research target: 1700–1815. This register distinguishes reusable datasets from discovery-only sources and restricted comparators.
+First campaign snapshot: **1750**. Research window: 1700–1815. Intended coverage is global. This register distinguishes reusable datasets from discovery-only sources and restricted comparators.
 
 ## Approved base-geometry inputs
 
@@ -25,7 +25,12 @@ The initial import manifest is `physical_layers.json`. No raw GIS archive is cop
 - Licence register: https://www.whgazetteer.org/licenses/
 - Intended use: discover historical place records, dated toponyms, temporal metadata, source links and possible gazetteer matches.
 - Reuse status: conditional. WHG explicitly states that its aggregate contains source datasets with different licences; each record/source namespace must be checked independently. Its own CC-BY-4.0 curation licence is additional to, not a replacement for, the source licence.
-- Import rule: retain source namespace, record ID, attribution object, source URL, source licence and access date. Reject records whose source terms do not permit commercial redistribution/adaptation.
+- Date-sensitive licence note: WHG states its curation/aggregation layer and editorial content were CC-BY-NC 4.0 until 30 September 2026; material already distributed under those terms keeps them. Material published from 1 October 2026 is CC-BY 4.0. This change does not relicense the underlying contributed or source datasets.
+- API rule: the Entity API's `attribution` block carries source metadata including `license__spdx_id`, `license__url`, `license__permits_commercial`, `license__share_alike`, `license__attribution_required`, and `redistributable`. Multi-record endpoints use a different nested attribution shape. Do not assume the two shapes are interchangeable.
+- Legal response rule: HTTP 451 means WHG cannot redistribute that source's record; do not retry with credentials or copy its data. HTTP 503 is transient and must be retried after the stated delay; do not treat it as a missing place. A 404 is a genuine not-found response for that identifier. A downloadable=false flag does not necessarily mean non-redistributable; use the explicit redistributable and licence fields.
+- Import rule: retain source namespace, record ID, attribution object, source URL, source licence, retrieval date and temporal evidence. Require commercial and adaptation permissions for shipped data. Review share-alike and attribution obligations for compatibility with the intended distribution. Reject records whose terms do not permit commercial redistribution/adaptation. WHG reconciliation matches are candidates for human review, not adjudicated historical identities.
+- API documentation: https://docs.whgazetteer.org/content/technical/apis.html
+- Licence documentation: https://docs.whgazetteer.org/content/license.html
 
 ## Excluded from shipped data unless rights change
 
@@ -46,5 +51,7 @@ The initial import manifest is `physical_layers.json`. No raw GIS archive is cop
 - Historical borders are date-specific evidence, not timeless lines.
 - A polity's claimed territory, effective control, tributary sphere and sovereign authority must be separate attributes.
 - A gazetteer point is evidence of a place, not evidence of the polity controlling it.
+- WHG place records may be useful for name variants and spatial discovery, but a record is not automatically evidence that a settlement existed in 1750; temporal bounds and independent historical sources must support that assertion.
+- Preserve source attestations separately when they disagree; do not let reconciliation score alone determine identity.
 - A map from 1700 or 1800 is not automatically accurate for intermediate years.
 - Where sources conflict, preserve both interpretations and mark the record disputed rather than silently choosing one.
