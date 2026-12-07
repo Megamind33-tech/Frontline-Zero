@@ -33,8 +33,34 @@
       "South America",
       "Oceania"
     ],
-    "completion_status": "research_scaffold",
-    "regions": []
+    "completion_status": "in_progress",
+    "regions": [
+      {
+        "id": "africa",
+        "status": "in_progress",
+        "research_note": "../../research-notes/west-africa-1750.md"
+      },
+      {
+        "id": "asia",
+        "status": "not_started"
+      },
+      {
+        "id": "europe",
+        "status": "not_started"
+      },
+      {
+        "id": "north-america",
+        "status": "not_started"
+      },
+      {
+        "id": "south-america",
+        "status": "not_started"
+      },
+      {
+        "id": "oceania",
+        "status": "not_started"
+      }
+    ]
   },
   "campaign_data": {
     "polities": [],
