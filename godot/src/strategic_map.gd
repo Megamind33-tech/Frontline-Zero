@@ -10,7 +10,7 @@ class ProvinceMap extends Control:
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
-		custom_minimum_size = Vector2(620, 480)
+		custom_minimum_size = Vector2(360, 400)
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("#17231f"), true)
@@ -36,7 +36,7 @@ class ProvinceMap extends Control:
 			if id == selected_id:
 				fill = fill.lightened(.18)
 			draw_colored_polygon(points, fill)
-			draw_polyline(PackedVector2Array(points + PackedVector2Array([points[0]])), Color("#d7c89b") if id == selected_id else Color("#66766a"), 2.5 if id == selected_id else 1.5, true)
+			var outline := points.duplicate()\n\t\t\toutline.append(points[0])\n\t\t\tdraw_polyline(outline, Color("#d7c89b") if id == selected_id else Color("#66766a"), 2.5 if id == selected_id else 1.5, true)
 			var label_pos: Vector2 = labels[id] * size
 			var font := ThemeDB.fallback_font
 			var text_size := font.get_string_size(province.short_name, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE)
@@ -212,7 +212,7 @@ func _build_interface() -> void:
 	legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	var inspector := PanelContainer.new()
-	inspector.custom_minimum_size.x = 300
+	inspector.custom_minimum_size.x = 270
 	inspector.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	inspector.add_theme_stylebox_override("panel", _panel_style(Color("#1b2821")))
 	content.add_child(inspector)
