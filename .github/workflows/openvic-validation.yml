@@ -9,6 +9,8 @@ on:
       - ".gitmodules"
       - "third_party/OpenVic"
       - "scripts/openvic-validate.sh"
+      - "scripts/openvic-android-arm64-poc.sh"
+      - "docs/ANDROID_ARM64_POC.md"
       - "docs/OPENVIC_BUILD_VALIDATION.md"
       - ".github/workflows/openvic-validation.yml"
 
@@ -62,4 +64,40 @@ jobs:
           path: |
             out/openvic/
             third_party/OpenVic/out/build/linux-x64-template_debug/
+          if-no-files-found: warn
+
+  android-arm64-extension-poc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout with all nested submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install Android SDK and NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install pinned NDK and build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "ndk;27.2.12479018"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build python3 pkg-config
+
+      - name: Cross-compile OpenVic GDExtension for Android ARM64
+        run: bash scripts/openvic-android-arm64-poc.sh
+
+      - name: Upload ARM64 extension proof of concept
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openvic-android-arm64-extension-poc
+          path: |
+            third_party/OpenVic/game/bin/openvic/libopenvic.android.template_debug.arm64.so
+            out/openvic/android-arm64/
           if-no-files-found: warn
