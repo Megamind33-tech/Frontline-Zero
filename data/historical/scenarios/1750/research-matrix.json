@@ -1,11 +1,11 @@
 {
   "scenario_id": "world-1750",
-  "research_status": "not_started",
+  "research_status": "in_progress",
   "regions": [
     {
       "id": "africa",
       "name": "Africa",
-      "status": "not_started",
+      "status": "in_progress",
       "research_tracks": [
         "polities and authority",
         "settlements and historical toponyms",
@@ -13,6 +13,26 @@
         "Atlantic and Indian Ocean commerce",
         "resistance and conflict",
         "diplomacy and external influence"
+      ],
+      "research_areas": [
+        {
+          "id": "west-africa-guinea-coast",
+          "status": "lead_identification",
+          "candidate_polities": [
+            "Asante",
+            "Oyo",
+            "Dahomey",
+            "Benin"
+          ],
+          "research_note": "../../research-notes/west-africa-1750.md",
+          "ready_for_gameplay": false,
+          "outstanding": [
+            "second independent specialist sources for Oyo, Dahomey and Benin",
+            "1750 authority and ruler evidence",
+            "regional review of Cliopatria geometry",
+            "settlement and trade-node research"
+          ]
+        }
       ]
     },
     {
