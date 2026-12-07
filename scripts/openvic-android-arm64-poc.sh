@@ -92,6 +92,16 @@ cmake -S "$OPENVIC" -B "$BUILD_DIR" -G Ninja \
   -DGODOTCPP_DEFAULT_API_VERSION=4.7 \
   -DOPENVIC_USE_PCH=OFF
 
+# OpenVic generated foonathan/memory headers assume libc++ uses std::__1.
+# Android NDK libc++ uses std::__ndk1. Patch only this generated build-tree
+# header; do not modify or commit upstream source.
+MEMORY_HEADER="$BUILD_DIR/_deps/memory-src/include/foonathan/memory/detail/container_node_sizes_impl.hpp"
+if [[ ! -s "$MEMORY_HEADER" ]] || ! grep -q 'std::__1::' "$MEMORY_HEADER"; then
+  echo "Expected generated foonathan/memory libc++ node-size header not found." >&2
+  exit 4
+fi
+sed -i 's/std::__1::/std::__ndk1::/g' "$MEMORY_HEADER"
+
 cmake --build "$BUILD_DIR" --target openvic --parallel
 LIB="$OPENVIC/game/bin/openvic/libopenvic.android.template_debug.arm64.so"
 test -s "$LIB"
