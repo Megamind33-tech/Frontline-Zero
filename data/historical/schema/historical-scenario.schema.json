@@ -70,12 +70,14 @@
     },
     "provenance": {
       "type": "object",
-      "required": ["source_registry", "record_schema", "polity_schema", "source_register"],
+      "required": ["source_registry", "record_schema", "polity_schema", "source_register", "scenario_schema", "research_matrix"],
       "properties": {
         "source_registry": { "type": "string" },
         "record_schema": { "type": "string" },
         "polity_schema": { "type": "string" },
-        "source_register": { "type": "string" }
+        "source_register": { "type": "string" },
+        "scenario_schema": { "type": "string" },
+        "research_matrix": { "type": "string" }
       },
       "additionalProperties": false
     }
