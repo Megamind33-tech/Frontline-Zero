@@ -32,3 +32,10 @@ Run `bash scripts/openvic-validate.sh` after recursive checkout. The workflow `.
 - Android runtime pass: the APK loads the GDExtension on an ARM64 device and the map scene renders, picks provinces and loads data without errors.
 
 Do not combine these gates into one generic "build passed" statement. Record each result separately.
+
+
+## Map-data limitation
+
+The pinned OpenVic `GameStart` scene looks for a Victoria 2-compatible base-data directory and does not enter a game session when none is configured. This project must not ship Victoria 2 proprietary data. Therefore the current headless map gate is deliberately limited to GDExtension registration, project/resource import and startup smoke testing. It is **not** a map-data, province-picking or visual-render pass.
+
+A separate map acceptance fixture is still required: synthetic, redistributable province definitions, province-ID image, terrain textures and map metadata that exercise `MapView` without loading proprietary game data. Until that fixture exists, report the map subsystem as build/import-smoke-tested only, not gameplay-tested.
