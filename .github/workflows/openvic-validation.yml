@@ -5,6 +5,7 @@ on:
   pull_request:
     branches:
       - main
+      - empire-strategy-foundation
   push:
     branches:
       - openvic-desktop-android-poc
@@ -16,6 +17,7 @@ on:
       - "docs/ANDROID_ARM64_POC.md"
       - "docs/OPENVIC_BUILD_VALIDATION.md"
       - "data/historical/**"
+      - "scripts/validate-historical-data.py"
       - "scripts/bootstrap.sh"
       - "scripts/verify.sh"
       - ".github/workflows/openvic-validation.yml"
@@ -109,3 +111,17 @@ jobs:
             third_party/OpenVic/game/bin/openvic/libopenvic.android.template_debug.arm64.so
             out/openvic/android-arm64/
           if-no-files-found: warn
+
+  historical-data-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install JSON Schema validator
+        run: |
+          python3 -m pip install --disable-pip-version-check jsonschema==4.26.0
+
+      - name: Validate the 1750 scenario, source registry and campaign records
+        run: python3 scripts/validate-historical-data.py
