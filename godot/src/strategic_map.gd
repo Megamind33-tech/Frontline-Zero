@@ -282,6 +282,9 @@ func _format_number(value: int) -> String:
 
 func apply_action(action: String) -> void:
 	var p := _province(selected_id)
+	if action != "compact" and p.owner != "Coastal Administration":
+		feedback_label.text = "This province is not administered by your authority. Negotiate a local compact instead."
+		return
 	if action == "invest":
 		if treasury < 40:
 			feedback_label.text = "Insufficient treasury. Infrastructure investment requires £40."
