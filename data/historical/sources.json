@@ -90,6 +90,41 @@
       "limitations": [
         "No geometry or text import until underlying dataset rights and provenance are independently established"
       ]
+    },
+    {
+      "id": "seshat_cliopatria_v0_2_2",
+      "title": "Cliopatria — worldwide historical polity boundaries",
+      "publisher": "Seshat: Global History Databank",
+      "authors": [
+        "Ed Chalstrey",
+        "James Bennett",
+        "Erin Mutch"
+      ],
+      "version": "v0.2.2",
+      "released_on": "2026-11-25",
+      "url": "https://github.com/Seshat-Global-History-Databank/cliopatria/tree/v0.2.2",
+      "doi": "https://doi.org/10.5281/zenodo.24518977",
+      "paper_doi": "https://doi.org/10.1038/s41597-025-04516-9",
+      "license_status": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_redistribution": true,
+      "adaptation": true,
+      "attribution_required": true,
+      "project_role": "approved_candidate_historical_polity_geometry",
+      "intended_use": "candidate geometry and dated polity list for 1750; independent historical review required",
+      "limitations": [
+        "Temporal sampling varies by region and source map; do not assume a row exists for every year",
+        "Only use a feature when FromYear <= 1750 <= ToYear; do not interpolate across gaps",
+        "Polygons are approximate reconstructions digitised from historical maps",
+        "The initial dataset does not encode border uncertainty or territorial disputes",
+        "Some polities are omitted because of the source dataset's scale and duration thresholds",
+        "Use as a candidate baseline, not an unquestioned final boundary authority",
+        "Preserve Type, MemberOf, FromYear, ToYear, Wikipedia and SeshatID attributes"
+      ],
+      "attribution_text": "Seshat Cliopatria, Seshat: Global History Databank, version v0.2.2 (2026), https://doi.org/10.5281/zenodo.24518977, licensed under CC BY 4.0. Changes made: filtered to the 1750 snapshot and adapted for Frontline Zero.",
+      "data_file": "cliopatria.geojson.zip",
+      "data_file_sha256": null,
+      "source_snapshot_commit": "v0.2.2"
     }
   ]
 }
