@@ -18,6 +18,8 @@ on:
       - "docs/OPENVIC_BUILD_VALIDATION.md"
       - "data/historical/**"
       - "scripts/validate-historical-data.py"
+      - "scripts/build-cliopatria-1750.py"
+      - "scripts/fetch-and-build-cliopatria-1750.sh"
       - "scripts/bootstrap.sh"
       - "scripts/verify.sh"
       - ".github/workflows/openvic-validation.yml"
@@ -129,3 +131,13 @@ jobs:
 
       - name: Validate the 1750 scenario, source registry and campaign records
         run: python3 scripts/validate-historical-data.py
+
+      - name: Fetch and extract pinned Cliopatria 1750 candidate geometry
+        run: bash scripts/fetch-and-build-cliopatria-1750.sh
+
+      - name: Upload 1750 candidate geometry and provenance manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: cliopatria-1750-candidate-geometry
+          path: out/historical/1750/
+          if-no-files-found: error
