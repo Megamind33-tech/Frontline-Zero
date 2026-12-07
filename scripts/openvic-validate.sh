@@ -54,6 +54,12 @@ cmake --build "$BUILD_ROOT/simulation" --parallel
 ctest --test-dir "$BUILD_ROOT/simulation" --output-on-failure -C Debug
 
 echo "== 2/3: desktop GDExtension build and Godot project validation =="
+# Godot loads the editor-specific GDExtension variant while importing the
+# project. Building only template_debug leaves the manifest's editor library
+# missing, so all native global classes/singletons appear undefined to GDScript.
+(cd "$OPENVIC" && cmake --preset linux-x64-editor && cmake --build --preset linux-x64-editor --parallel)
+EDITOR_EXTENSION="$OPENVIC/game/bin/openvic/libopenvic.linux.editor.x86_64.so"
+test -s "$EDITOR_EXTENSION"
 (cd "$OPENVIC" && cmake --preset linux-x64-template_debug && cmake --build --preset linux-x64-template_debug --parallel)
 EXTENSION="$OPENVIC/game/bin/openvic/libopenvic.linux.template_debug.x86_64.so"
 test -s "$EXTENSION"
