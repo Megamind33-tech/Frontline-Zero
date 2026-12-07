@@ -8,7 +8,7 @@ run() {
  shift
  "$@" >"dist/$logfile" 2>&1
  cat "dist/$logfile"
- if rg -q 'SCRIPT ERROR:|^ERROR:|FAIL:' "dist/$logfile"; then return 1; fi
+ if grep -Eq 'SCRIPT ERROR:|^ERROR:|FAIL:' "dist/$logfile"; then return 1; fi
 }
 run godot-assets.log "$FZ_GODOT" --headless --path godot --script tests/build_assets.gd
 run godot-import.log "$FZ_GODOT" --headless --path godot --editor --import --quit
