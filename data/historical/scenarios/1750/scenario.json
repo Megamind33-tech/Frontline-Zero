@@ -24,7 +24,14 @@
   },
   "world_coverage": {
     "scope": "global",
-    "continents": ["Africa", "Asia", "Europe", "North America", "South America", "Oceania"],
+    "continents": [
+      "Africa",
+      "Asia",
+      "Europe",
+      "North America",
+      "South America",
+      "Oceania"
+    ],
     "completion_status": "research_scaffold",
     "regions": []
   },
@@ -40,6 +47,8 @@
     "source_registry": "../../sources.json",
     "record_schema": "../../schema/historical-place-attestation.schema.json",
     "polity_schema": "../../schema/polity.schema.json",
-    "source_register": "../../SOURCE_REGISTER.md"
+    "source_register": "../../SOURCE_REGISTER.md",
+    "scenario_schema": "../../schema/historical-scenario.schema.json",
+    "research_matrix": "research-matrix.json"
   }
 }
